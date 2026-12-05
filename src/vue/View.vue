@@ -223,8 +223,7 @@ const getMarkersData = (): MarkerData[] => {
   markers.value.forEach((marker, id) => {
     const position = marker.position;
     if (position) {
-      const lat = typeof position.lat === "function" ? position.lat() : position.lat;
-      const lng = typeof position.lng === "function" ? position.lng() : position.lng;
+      const { lat, lng } = position.toJSON();
       result.push({
         id,
         position: { lat, lng },
